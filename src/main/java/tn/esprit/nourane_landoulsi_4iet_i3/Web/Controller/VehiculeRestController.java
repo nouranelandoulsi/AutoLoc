@@ -1,4 +1,8 @@
-package tn.esprit.nourane_landoulsi_4iet_i3.Vehicule.Controller;import org.springframework.http.ResponseEntity;
+package tn.esprit.nourane_landoulsi_4iet_i3.Web.Controller;
+
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import org.springframework.http.ResponseEntity;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -7,13 +11,14 @@ import tn.esprit.nourane_landoulsi_4iet_i3.services.IVehiculeService;
 
 import java.util.List;
 
+@Tag(name="Vehicule" , description="Gestion Vehicule")
 @RestController
 @RequestMapping("/vehicules")
 @RequiredArgsConstructor
 public class VehiculeRestController {
 
     private final IVehiculeService vehiculeService;
-
+    @Operation(summary = "AJOUTER Vehicule")
     @PostMapping
     public Vehicule createVehicule(@RequestBody Vehicule vehicule) {
         return vehiculeService.createVehicule(vehicule);

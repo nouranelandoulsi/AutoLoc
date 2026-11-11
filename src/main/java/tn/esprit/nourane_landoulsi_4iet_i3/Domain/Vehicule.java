@@ -1,5 +1,6 @@
 package tn.esprit.nourane_landoulsi_4iet_i3.Domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
@@ -43,5 +44,6 @@ public class Vehicule {
 
     @OneToMany(mappedBy = "vehicule")
     @ToString.Exclude
+    @JsonIgnore
     List<Reservation> reservations;
 }
