@@ -59,4 +59,15 @@ public class VehiculeRestController {
     public void deleteVehiculeById(@PathVariable Long id) {
         vehiculeService.deleteVehiculeById(id);
     }
+
+    @PutMapping("/{idVehicule}/agence/{idAgence}")
+    public Vehicule assignVehiculeToAgence(@PathVariable Long idVehicule, @PathVariable Long idAgence) {
+        return vehiculeService.assignVehiculeToAgence(idVehicule, idAgence);
+    }
+
+    @PutMapping("{idVehicule}/{idEquipement}")
+    public Vehicule assignVehiculeToEquipement(@PathVariable Long idVehicule, @PathVariable Long idEquipement){
+        return vehiculeService.assignVehiculeToEquipement(idVehicule,idEquipement);
+    }
+
 }

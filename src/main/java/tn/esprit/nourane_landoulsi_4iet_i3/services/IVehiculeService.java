@@ -12,5 +12,7 @@ public interface IVehiculeService {
     void deleteVehiculeById(Long id);
     List<Vehicule> getAllVehicules();
     Vehicule findVehiculeByName(String name);
+    Vehicule assignVehiculeToAgence(Long idVehicule, Long idAgence);
+    Vehicule assignVehiculeToEquipement(Long idVehicule, Long idEquipement);
 
 }

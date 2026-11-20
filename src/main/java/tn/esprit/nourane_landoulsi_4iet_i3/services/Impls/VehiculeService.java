@@ -2,8 +2,13 @@ package tn.esprit.nourane_landoulsi_4iet_i3.services.Impls;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import tn.esprit.nourane_landoulsi_4iet_i3.Domain.Agence;
+import tn.esprit.nourane_landoulsi_4iet_i3.Domain.Equipement;
 import tn.esprit.nourane_landoulsi_4iet_i3.Domain.Vehicule;
+import tn.esprit.nourane_landoulsi_4iet_i3.Repositories.IAgenceRepository;
+import tn.esprit.nourane_landoulsi_4iet_i3.Repositories.IEquipementRepository;
 import tn.esprit.nourane_landoulsi_4iet_i3.Repositories.IVehiculeRepository;
+import tn.esprit.nourane_landoulsi_4iet_i3.services.IEquipementService;
 import tn.esprit.nourane_landoulsi_4iet_i3.services.IVehiculeService;
 
 import java.util.List;
@@ -12,6 +17,8 @@ import java.util.List;
 public class VehiculeService implements IVehiculeService {
 
     private final IVehiculeRepository iVehiculeRepository;
+    private final IAgenceRepository iAgenceRepository;
+    private final IEquipementRepository iEquipementRepository;
 
     @Override
     public Vehicule createVehicule(Vehicule vehicule) {
@@ -53,7 +60,30 @@ public class VehiculeService implements IVehiculeService {
         return iVehiculeRepository.findFirstByMarque(name);
     }
 
+    @Override
+    public Vehicule assignVehiculeToAgence(Long idVehicule, Long idAgence) {
+        Vehicule vehicule = getVehiculeById(idVehicule);
+        Agence agence =iAgenceRepository.findById(idAgence).orElse(null);
+        if (vehicule != null && agence != null) {
+            vehicule.setAgence(agence);
+        }
+        return iVehiculeRepository.save(vehicule);
+
+    }
 
 
 
-}
+    @Override
+    public Vehicule assignVehiculeToEquipement(Long idVehicule, Long idEquipement) {
+        Vehicule vehicule = getVehiculeById(idEquipement);
+        Equipement equipement = iEquipementRepository.findById(idEquipement).orElse(null);
+        if (vehicule != null && equipement != null) {
+            vehicule.getEquipements().add(equipement);
+        }
+        return iVehiculeRepository.save(vehicule);
+         }
+
+
+    }
+
+
