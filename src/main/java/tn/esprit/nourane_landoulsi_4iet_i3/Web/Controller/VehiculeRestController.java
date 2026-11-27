@@ -7,6 +7,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.nourane_landoulsi_4iet_i3.Domain.Vehicule;
+import tn.esprit.nourane_landoulsi_4iet_i3.Web.Dto.VehiculeDto;
 import tn.esprit.nourane_landoulsi_4iet_i3.services.IVehiculeService;
 
 import java.util.List;
@@ -65,7 +66,7 @@ public class VehiculeRestController {
         return vehiculeService.assignVehiculeToAgence(idVehicule, idAgence);
     }
 
-    @PutMapping("{idVehicule}/{idEquipement}")
+    @PutMapping("/{idVehicule}/equipements/{idEquipement}")
     public Vehicule assignVehiculeToEquipement(@PathVariable Long idVehicule, @PathVariable Long idEquipement){
         return vehiculeService.assignVehiculeToEquipement(idVehicule,idEquipement);
     }
@@ -81,6 +82,30 @@ public class VehiculeRestController {
     public Vehicule AddVehiculeAndaAssignedToAgences(@RequestBody Vehicule vehicule, @PathVariable long idAgence) {
         return vehiculeService.AddVehiculeAndaAssignedToAgences(vehicule, idAgence);
     }
+    @PostMapping("/equipements/{idEquipement}/agences/{idAgence}")
+    public ResponseEntity<Vehicule> addVehiculeWithEquipementAndassignToAgences(@RequestBody Vehicule vehicule,
+                                                                                @PathVariable Long idEquipement,
+                                                                                @PathVariable Long idAgence) {
+        Vehicule saved = vehiculeService.addVehiculeWithEquipementAndassignToAgences(vehicule, idEquipement, idAgence);
+        return saved != null ? ResponseEntity.ok(saved) : ResponseEntity.notFound().build();
+    }
+
+    @Operation(summary = "Lister les vehicules sous forme de DTO")
+    @GetMapping("/dto")
+    public List<VehiculeDto> getAllVehiculesDto() {
+        return vehiculeService.getAllVehicules().stream()
+                .map(vehiculeService::toDto)
+                .toList();
+    }
+
+    @Operation(summary = "Lire un vehicule sous forme de DTO")
+    @GetMapping("/{id}/dto")
+    public ResponseEntity<VehiculeDto> getVehiculeDtoById(@PathVariable Long id) {
+        VehiculeDto dto = vehiculeService.getVehiculeDtoById(id);
+        return dto != null ? ResponseEntity.ok(dto) : ResponseEntity.notFound().build();
+    }
+
+
 
 
     }
