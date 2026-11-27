@@ -13,6 +13,9 @@ public interface IVehiculeService {
     List<Vehicule> getAllVehicules();
     Vehicule findVehiculeByName(String name);
     Vehicule assignVehiculeToAgence(Long idVehicule, Long idAgence);
+    Vehicule UnassignVehiculeToAgence(Long idVehicule, Long idAgence);
     Vehicule assignVehiculeToEquipement(Long idVehicule, Long idEquipement);
+    Vehicule UnassignVehiculeToEquipement(Long idVehicule, Long idEquipement);
+    Vehicule AddVehiculeAndaAssignedToAgences(Vehicule vehicule , long idAgence);
 
-}
+};

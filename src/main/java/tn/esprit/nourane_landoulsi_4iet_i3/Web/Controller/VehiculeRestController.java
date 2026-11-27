@@ -69,5 +69,18 @@ public class VehiculeRestController {
     public Vehicule assignVehiculeToEquipement(@PathVariable Long idVehicule, @PathVariable Long idEquipement){
         return vehiculeService.assignVehiculeToEquipement(idVehicule,idEquipement);
     }
+    @DeleteMapping("/{idVehicule}/agence/{idAgence}")
+    public Vehicule unassignVehiculeToAgence(@PathVariable Long idVehicule, @PathVariable Long idAgence) {
+        return vehiculeService.UnassignVehiculeToAgence(idVehicule, idAgence);
+    }
+    @DeleteMapping("/{idVehicule}/equipements/{idEquipement}")
+    public Vehicule unassignVehiculeToEquipement(@PathVariable Long idVehicule, @PathVariable Long idEquipement) {
+        return vehiculeService.UnassignVehiculeToEquipement(idVehicule, idEquipement);
+    }
+    @PostMapping("/{idAgence}")
+    public Vehicule AddVehiculeAndaAssignedToAgences(@RequestBody Vehicule vehicule, @PathVariable long idAgence) {
+        return vehiculeService.AddVehiculeAndaAssignedToAgences(vehicule, idAgence);
+    }
 
-}
+
+    }

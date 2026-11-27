@@ -11,6 +11,7 @@ import tn.esprit.nourane_landoulsi_4iet_i3.Repositories.IVehiculeRepository;
 import tn.esprit.nourane_landoulsi_4iet_i3.services.IEquipementService;
 import tn.esprit.nourane_landoulsi_4iet_i3.services.IVehiculeService;
 
+import java.util.ArrayList;
 import java.util.List;
 @Service
 @RequiredArgsConstructor
@@ -71,6 +72,19 @@ public class VehiculeService implements IVehiculeService {
 
     }
 
+    @Override
+    public Vehicule UnassignVehiculeToAgence(Long idVehicule, Long idAgence) {
+        Vehicule vehicule = getVehiculeById(idVehicule);
+        if (vehicule == null) {
+            return null;
+        }
+        // on détache seulement si le véhicule appartient bien à cette agence
+        if (vehicule.getAgence() != null
+                && vehicule.getAgence().getIdAgence().equals(idAgence)) {
+            vehicule.setAgence(null);
+        }
+        return iVehiculeRepository.save(vehicule);
+    }
 
 
     @Override
@@ -83,7 +97,32 @@ public class VehiculeService implements IVehiculeService {
         return iVehiculeRepository.save(vehicule);
          }
 
-
+    @Override
+    public Vehicule UnassignVehiculeToEquipement(Long idVehicule, Long idEquipement) {
+        Vehicule vehicule = getVehiculeById(idVehicule);
+        Equipement equipement = iEquipementRepository.findById(idEquipement).orElse(null);
+        if (vehicule == null || equipement == null) {
+            return null;
+        }
+        if (vehicule.getEquipements() == null) {
+            vehicule.setEquipements(new ArrayList<>());
+        }
+        boolean dejaAffecte = vehicule.getEquipements().stream()
+                .anyMatch(e -> e.getIdEquipement().equals(idEquipement));
+        if (!dejaAffecte) {
+            vehicule.getEquipements().add(equipement);
+        }
+        return iVehiculeRepository.save(vehicule);
     }
+
+    @Override
+    public Vehicule AddVehiculeAndaAssignedToAgences(Vehicule vehicule, long idAgence) {
+        Agence agence =iAgenceRepository.findById(idAgence).orElse(null);
+        vehicule.setAgence(agence);
+        return iVehiculeRepository.save(vehicule);
+    }
+
+
+}
 
 
