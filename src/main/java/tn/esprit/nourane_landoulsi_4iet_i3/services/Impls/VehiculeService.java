@@ -3,16 +3,16 @@ package tn.esprit.nourane_landoulsi_4iet_i3.services.Impls;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import tn.esprit.nourane_landoulsi_4iet_i3.Domain.Agence;
-import tn.esprit.nourane_landoulsi_4iet_i3.Domain.Equipement;
-import tn.esprit.nourane_landoulsi_4iet_i3.Domain.Vehicule;
+import tn.esprit.nourane_landoulsi_4iet_i3.Domain.*;
 import tn.esprit.nourane_landoulsi_4iet_i3.Repositories.IAgenceRepository;
 import tn.esprit.nourane_landoulsi_4iet_i3.Repositories.IEquipementRepository;
 import tn.esprit.nourane_landoulsi_4iet_i3.Repositories.IVehiculeRepository;
-import tn.esprit.nourane_landoulsi_4iet_i3.Web.Dto.VehiculeDto;
+import tn.esprit.nourane_landoulsi_4iet_i3.Web.Dto.VehiculeRequestDto;
+import tn.esprit.nourane_landoulsi_4iet_i3.Web.Dto.VehiculeResponseDto;
 import tn.esprit.nourane_landoulsi_4iet_i3.Web.Dto.VehiculeMapper;
 import tn.esprit.nourane_landoulsi_4iet_i3.services.IVehiculeService;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -157,15 +157,55 @@ public class VehiculeService implements IVehiculeService {
 
     // ---------- DTO (via MapStruct) ----------
 
-    @Override
-    public VehiculeDto toDto(Vehicule vehicule) {
+    // methode statique dto
+    /*@Override
+    public VehiculeResponseDto toDto(Vehicule vehicule) {
+        VehiculeResponseDto vehiculeResponseDto = new VehiculeResponseDto();
+        vehiculeResponseDto.setId(vehicule.getIdVehicule());
+        vehiculeResponseDto.setImmatriculation(vehicule.getImmatriculation());
+        vehiculeResponseDto.setMarque(vehicule.getMarque());
+        vehiculeResponseDto.setModele(vehicule.getModele());
+        vehiculeResponseDto.setCategorie(vehicule.getCategorie());
+        vehiculeResponseDto.setTarifJournalier(vehicule.getTarifJournalier());
+        vehiculeResponseDto.setNomAgence(vehicule.getAgence().getNom());
 
+        return vehiculeResponseDto;
+    }*/
+
+    // methode dynamique
+    @Override
+    public VehiculeResponseDto toDto(Vehicule vehicule) {
         return vehiculeMapper.toDto(vehicule);
     }
 
     @Override
-    public VehiculeDto getVehiculeDtoById(Long id) {
+    public VehiculeResponseDto getVehiculeDtoById(Long id) {
         Vehicule vehicule = iVehiculeRepository.findById(id).orElse(null);
         return vehiculeMapper.toDto(vehicule);
     }
+
+    @Override
+    public Vehicule create(VehiculeRequestDto vehiculeRequestDto) {
+        Vehicule vehicule = vehiculeMapper.toEntity(vehiculeRequestDto);
+        vehicule.setStatut(StatutVehicule.DISPONIBLE);
+        return iVehiculeRepository.save(vehicule);
+    }
+
+    @Override
+    public List<Vehicule> getVehiculeCategorie(CategorieVehicule categorie) {
+        return iVehiculeRepository.findByCategorie(categorie);
+    }
+
+    @Override
+    public List<Vehicule> getVehiculesByCategorieAndTarifBetween(CategorieVehicule categorie, BigDecimal min, BigDecimal max) {
+        return iVehiculeRepository.findByCategorieAndTarifJournalierBetween(categorie, min, max);
+    }
+
+    @Override
+    public List<Vehicule> getVehiculesByCategorieAndAgenceNom(CategorieVehicule categorie, String nomAgence) {
+        return iVehiculeRepository.findByCategorieAndAgence_Nom(categorie, nomAgence);
+
+    }
+
+
 }

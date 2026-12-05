@@ -15,5 +15,18 @@ public interface VehiculeMapper {
     @Mapping(target = "tarifJournalier", source = "tarifJournalier")
     @Mapping(target = "statut", source = "statut")
     @Mapping(target = "nomAgence", source = "agence.nom")
-    VehiculeDto toDto(Vehicule vehicule);
+    VehiculeResponseDto toDto(Vehicule vehicule);
+
+    @Mapping(target = "idVehicule", ignore = true)
+    @Mapping(source = "immatriculation", target = "immatriculation")
+    @Mapping(source = "marque", target = "marque")
+    @Mapping(source = "modele", target = "modele")
+    @Mapping(source = "categorieVehicule", target = "categorie")
+    @Mapping(source = "tarifJournalier", target = "tarifJournalier")
+    @Mapping(target = "statut", ignore = true)
+    @Mapping(target = "agence", ignore = true)
+    @Mapping(target = "equipements", ignore = true)
+    @Mapping(target = "reservations", ignore = true)
+    Vehicule toEntity(VehiculeRequestDto dto);
+
 }

@@ -12,7 +12,7 @@ import java.math.BigDecimal;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-public class VehiculeDto {
+public class VehiculeResponseDto {
     private Long idVehicule;
     private String immatriculation;
     private String marque;
