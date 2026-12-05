@@ -206,6 +206,11 @@ public class VehiculeService implements IVehiculeService {
         return iVehiculeRepository.findByCategorieAndAgence_Nom(categorie, nomAgence);
 
     }
+    @Override
+    public List<Vehicule> rechercheParCategorieEtNomAgence(CategorieVehicule cat, String nomAgence) {
+        return iVehiculeRepository.rechercheParCategorieEtNomAgence(cat, nomAgence);
+    }
+
 
 
 }

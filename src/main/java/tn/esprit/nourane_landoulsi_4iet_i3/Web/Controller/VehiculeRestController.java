@@ -134,5 +134,15 @@ public class VehiculeRestController {
                                                      @RequestParam String nomAgence) {
         return vehiculeService.getVehiculesByCategorieAndAgenceNom(categorie, nomAgence);
     }
+    @GetMapping("/recherche-categorie-agence")
+    public List<Vehicule> rechercheParCategorieEtNomAgence(@RequestParam CategorieVehicule cat,
+                                                           @RequestParam String nomAgence) {
+        return vehiculeService.rechercheParCategorieEtNomAgence(cat, nomAgence);
+    }
+
+
+
+
+
 
 }

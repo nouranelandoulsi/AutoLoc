@@ -29,4 +29,5 @@ public interface IVehiculeService {
     List<Vehicule> getVehiculeCategorie(CategorieVehicule categorie);
     List<Vehicule> getVehiculesByCategorieAndTarifBetween(CategorieVehicule categorie, BigDecimal min, BigDecimal max);
     List<Vehicule> getVehiculesByCategorieAndAgenceNom(CategorieVehicule categorie, String nomAgence);
+    List<Vehicule> rechercheParCategorieEtNomAgence(CategorieVehicule cat, String nomAgence);
 }
